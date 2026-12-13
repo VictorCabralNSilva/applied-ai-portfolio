@@ -2,6 +2,8 @@
 
 Sou engenheiro de IA e cofundador da V2G. Trabalho na interseção entre produto, engenharia e operações. Estes exemplos mostram como transformo problemas operacionais em fluxos que dão para executar, testar e revisar.
 
+[Veja as decisões de arquitetura, os casos de falha testados e como reproduzi-los.](arquitetura.md)
+
 | Projeto | O que você pode conferir | Minha participação no projeto original |
 | --- | --- | --- |
 | [Jev · Pesquisa de referências](#jev--pesquisa-de-referências) | Classificação, fontes preservadas e reaproveitamento de uma busca | Direção do piloto e critérios de avaliação |
