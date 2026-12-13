@@ -1,0 +1,9 @@
+{
+  "briefing": {"segmento": "cafeteria", "objetivo": "visitas à loja", "formato": "vídeo curto"},
+  "references": [
+    {"id": "R01", "title": "Do grão à xícara", "source": "https://example.org/referencias/r01", "segmento": "cafeteria", "objetivo": "visitas à loja", "formato": "vídeo curto", "description": "O barista prepara um espresso e convida o público para uma degustação na loja."},
+    {"id": "R02", "title": "Intervalo no bairro", "source": "https://example.org/referencias/r02", "segmento": "cafeteria", "objetivo": "visitas à loja", "formato": "vídeo curto", "description": "O vídeo apresenta o espaço e termina com um convite para conhecer a cafeteria no fim de semana."},
+    {"id": "R03", "title": "Menu de inverno", "source": "https://example.org/referencias/r03", "segmento": "cafeteria", "objetivo": "visitas à loja", "formato": "vídeo curto", "description": "Duas bebidas aparecem em sequência com um convite para provar o menu presencialmente."},
+    {"id": "R04", "title": "Café entregue em casa", "source": "https://example.org/referencias/r04", "segmento": "cafeteria", "objetivo": "pedido online", "formato": "vídeo curto", "description": "Demonstra como encomendar café pelo site e receber em casa."}
+  ]
+}
