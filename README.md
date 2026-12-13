@@ -7,6 +7,8 @@ Sou engenheiro de IA e cofundador da V2G. Trabalho na interseção entre produto
 | [Jev · Pesquisa de referências](#jev--pesquisa-de-referências) | Classificação, fontes preservadas e reaproveitamento de uma busca | Direção do piloto e critérios de avaliação |
 | [Motor de mídia](motor-de-midia.md) | Decisões reproduzíveis em Python e casos de teste | Projeto do time da V2G apresentado como referência |
 | [Onboarding de agências](#onboarding-de-agências) | Cadastro em lote, isolamento e vínculo de uma reserva à ficha | Definição da jornada e validação em QA |
+| [Relatório de mídia](mais-demos.md#relatório-de-mídia-com-origem-verificável) | Consolidação por período e fonte com indicação de dados ausentes | Demo independente com dados fictícios |
+| [Triagem de solicitações](mais-demos.md#triagem-de-solicitações-com-revisão-humana) | Rascunhos com origem, responsável e prazo, além de uma fila de revisão | Demo independente com dados fictícios |
 
 ## Jev · Pesquisa de referências
 
@@ -41,7 +43,7 @@ A agência é um parâmetro explícito do exemplo local. Em um produto com usuá
 
 ## Rodar os testes
 
-Python 3.11 ou superior. As duas demos usam a biblioteca padrão.
+Python 3.11 ou superior. As demos do portfólio usam a biblioteca padrão.
 
 ```bash
 python -m unittest discover -s tests -v
