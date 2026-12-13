@@ -1,0 +1,48 @@
+# Victor Cabral | IA aplicada e automação
+
+Sou engenheiro de IA e cofundador da V2G. Trabalho na interseção entre produto, engenharia e operações. Estes exemplos mostram como transformo problemas operacionais em fluxos que dão para executar, testar e revisar.
+
+| Projeto | O que você pode conferir | Minha participação no projeto original |
+| --- | --- | --- |
+| [Jev · Pesquisa de referências](#jev--pesquisa-de-referências) | Classificação, fontes preservadas e reaproveitamento de uma busca | Direção do piloto e critérios de avaliação |
+| [Motor de mídia](motor-de-midia.md) | Decisões reproduzíveis em Python e casos de teste | Projeto do time da V2G apresentado como referência |
+| [Onboarding de agências](#onboarding-de-agências) | Cadastro em lote, isolamento e vínculo de uma reserva à ficha | Definição da jornada e validação em QA |
+
+## Jev · Pesquisa de referências
+
+O desafio era encontrar referências úteis para um briefing e conseguir explicar por que cada uma entrou na seleção. No projeto original, propus que a pesquisa passasse a ser conduzida pelo próprio fluxo, com menos intervenção manual. Pedi que o piloto cruzasse as referências com o contexto do anunciante e medisse tempo e custo. A implementação e os ensaios envolveram a equipe e apoio de IA.
+
+A demo recebe um briefing fictício de cafeteria e classifica quatro referências inventadas. Para cada item, mostra a fonte cadastrada, a pontuação de pertinência e a justificativa. A aplicação valida os identificadores retornados pelo classificador, aplica o corte de seleção e pede revisão quando há menos de três resultados. A pontuação serve para comparar pertinência ao briefing.
+
+```bash
+python -m demos.jev --db jev.sqlite
+python -m demos.jev --db jev.sqlite
+```
+
+A primeira execução apresenta três referências selecionadas. A segunda devolve o mesmo resultado com `reused: true`. O SQLite identifica a busca pelo conteúdo do briefing e do catálogo, pela versão da demo e pelo classificador. Chamadas simultâneas convergem para um registro persistido, embora possam calcular o ranking em paralelo.
+
+Por padrão, o ranking usa pesos fixos e roda offline. Para experimentar a classificação com IA, configure `OPENAI_API_KEY` no seu ambiente e passe `--model` com um modelo de sua conta que suporte [saída estruturada na API Responses](https://platform.openai.com/docs/guides/structured-outputs). Esse modo envia o catálogo fictício ao provedor e pode gerar custo. O teste automatizado usa uma resposta simulada.
+
+```bash
+python -m demos.jev --db jev.sqlite --model gpt-4o-mini
+```
+
+## Onboarding de agências
+
+Defini a jornada para que a agência consiga cadastrar um anunciante ou uma carteira inteira pelo mesmo fluxo, reaproveite os dados do cadastro no briefing e agende a reunião vinculada à ficha certa. Também percorri o onboarding em QA e dei feedback sobre a experiência. A implementação envolveu a equipe e apoio de IA.
+
+A demo importa dois anunciantes com o mesmo e-mail fictício, repete o lote sem gerar novos códigos e associa um evento simulado à ficha correta pelo código de reserva. Uma segunda agência recebe uma recusa ao tentar usar o mesmo código. O preparo do briefing é representado pelo segmento já cadastrado que retorna na ficha vinculada. O teste de transação comprova que um conflito no meio do lote reverte a gravação anterior.
+
+```bash
+python -m demos.onboarding
+```
+
+A agência é um parâmetro explícito do exemplo local. Em um produto com usuários, essa identificação viria de uma sessão autenticada no servidor.
+
+## Rodar os testes
+
+Python 3.11 ou superior. As duas demos usam a biblioteca padrão.
+
+```bash
+python -m unittest discover -s tests -v
+```
