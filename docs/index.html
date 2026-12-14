@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare dois métodos de seleção de referências de mídia, com briefings e anúncios fictícios.">
+  <title>Jev · Comparador de referências</title>
+  <link rel="stylesheet" href="./jev.css">
+  <script type="module" src="./jev-app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Jev, início"><span class="brand-mark" aria-hidden="true">j.</span> Jev</a>
+      <a class="source-link" href="https://github.com/VictorCabralNSilva/applied-ai-portfolio#jev--pesquisa-de-referências">Código e arquitetura <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Compare rankings<br>de referências.</h1>
+      <p>Um briefing, o mesmo catálogo e dois métodos de seleção. Veja onde as regras e a IA concordam e por que divergem.</p>
+    </section>
+    <div id="load-error" class="feedback" role="alert" hidden>Não foi possível carregar os exemplos. Recarregue a página para tentar de novo.</div>
+    <noscript><p class="feedback">Ative o JavaScript para testar a comparação.</p></noscript>
+    <div id="workspace" hidden>
+      <section class="controls surface" aria-labelledby="briefing-heading">
+        <div class="briefing">
+          <h2 id="briefing-heading">Briefing</h2>
+          <label class="visually-hidden" for="scenario">Cenário</label>
+          <select id="scenario"></select>
+          <p id="scenario-note" class="muted"></p>
+          <dl class="brief-facts" id="brief-facts"></dl>
+        </div>
+        <div class="filter">
+          <label for="threshold">Corte de seleção <output id="threshold-value" for="threshold"></output></label>
+          <input id="threshold" type="range" min="50" max="100" step="5">
+          <div class="range-labels" aria-hidden="true"><span>50</span><span>100</span></div>
+          <label class="check"><input type="checkbox" id="selected-only"> Mostrar só selecionadas</label>
+        </div>
+      </section>
+      <section class="comparison" aria-labelledby="comparison-heading">
+        <div class="section-heading">
+          <div><h2 id="comparison-heading">Comparação</h2><p id="provenance" class="muted"></p></div>
+          <button class="run-button" id="live-button" type="button" hidden>Rodar IA ao vivo</button>
+        </div>
+        <p id="live-message" class="feedback" aria-live="polite" hidden></p>
+        <dl class="metrics" id="metrics" aria-live="polite"></dl>
+        <div class="rankings">
+          <section class="surface ranking" aria-labelledby="rules-heading">
+            <div class="panel-heading"><h3 id="rules-heading"><span class="dot rules"></span> Por regras</h3><p>Correspondência dos campos do catálogo.</p></div>
+            <ol class="rows" id="rules-results"></ol>
+          </section>
+          <section class="surface ranking" aria-labelledby="ai-heading">
+            <div class="panel-heading"><h3 id="ai-heading"><span class="dot ai"></span> Por IA</h3><p>Interpretação também da descrição do anúncio.</p></div>
+            <ol class="rows" id="ai-results"></ol>
+          </section>
+        </div>
+      </section>
+      <details class="methods">
+        <summary>Como os rankings são comparados</summary>
+        <p id="criteria"></p>
+        <p>Uma nota igual ou maior que o corte entra na seleção. Os números medem aderência ao briefing fictício. A origem vem do catálogo, e os empates são ordenados por ID.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="shell">Jev · Portfólio técnico de Victor Cabral <span>Catálogo fictício</span></footer>
+</body>
+</html>

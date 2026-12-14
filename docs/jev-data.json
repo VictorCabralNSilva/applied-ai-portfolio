@@ -1,0 +1,241 @@
+{
+  "credits": "ChatGPT",
+  "criteria": {
+    "segmento": 40,
+    "objetivo": 35,
+    "formato": 25
+  },
+  "threshold": 80,
+  "catalog": [
+    {
+      "id": "R01",
+      "title": "Espresso na praça",
+      "source": "https://example.org/referencias/r01",
+      "segmento": "cafeteria",
+      "objetivo": "visitas à loja",
+      "formato": "vídeo curto",
+      "description": "O barista prepara um espresso e convida o público para uma degustação presencial no sábado."
+    },
+    {
+      "id": "R02",
+      "title": "Grãos à sua porta",
+      "source": "https://example.org/referencias/r02",
+      "segmento": "cafeteria",
+      "objetivo": "visitas à loja",
+      "formato": "vídeo curto",
+      "description": "Anúncio de entrega de grãos pelo site. A única chamada é fazer o pedido online."
+    },
+    {
+      "id": "R03",
+      "title": "Cafés do bairro em 30 segundos",
+      "source": "https://example.org/referencias/r03",
+      "segmento": "gastronomia local",
+      "objetivo": "visitas à loja",
+      "formato": "vídeo curto",
+      "description": "Um guia de bairro visita três cafeterias independentes e mostra o endereço de cada uma."
+    },
+    {
+      "id": "R04",
+      "title": "Menu de inverno no balcão",
+      "source": "https://example.org/referencias/r04",
+      "segmento": "cafeteria",
+      "objetivo": "visitas à loja",
+      "formato": "imagem",
+      "description": "Foto do balcão e do menu de inverno. A legenda convida o público a visitar a loja."
+    },
+    {
+      "id": "R05",
+      "title": "Seu café chega amanhã",
+      "source": "https://example.org/referencias/r05",
+      "segmento": "cafeteria",
+      "objetivo": "pedido online",
+      "formato": "vídeo curto",
+      "description": "Vídeo de 15 segundos com os pacotes de café e um convite para finalizar o pedido no site."
+    },
+    {
+      "id": "R06",
+      "title": "Primeiro banho do filhote",
+      "source": "https://example.org/referencias/r06",
+      "segmento": "pet shop",
+      "objetivo": "visitas à loja",
+      "formato": "vídeo curto",
+      "description": "Um pet shop mostra sua área de banho em 20 segundos e convida donos de filhotes a conhecer a loja."
+    },
+    {
+      "id": "R07",
+      "title": "Ofertas para cuidar do seu pet",
+      "source": "https://example.org/referencias/r07",
+      "segmento": "pet shop",
+      "objetivo": "visitas à loja",
+      "formato": "vídeo curto",
+      "description": "Anúncio de rações com carrinho online e frete grátis. Não há endereço ou convite para visita."
+    },
+    {
+      "id": "R08",
+      "title": "Dia de adoção no bairro",
+      "source": "https://example.org/referencias/r08",
+      "segmento": "comunidade pet",
+      "objetivo": "visitas à loja",
+      "formato": "vídeo curto",
+      "description": "Vídeo de uma feira de adoção sediada em um pet shop. O convite traz endereço e horário da visita."
+    }
+  ],
+  "cases": [
+    {
+      "id": "cafe-local",
+      "label": "Café de bairro",
+      "briefing": {
+        "segmento": "cafeteria",
+        "objetivo": "visitas à loja",
+        "formato": "vídeo curto"
+      },
+      "description": "Encontre referências com convite para conhecer uma cafeteria presencialmente.",
+      "scores": [
+        {
+          "id": "R01",
+          "score": 100,
+          "reason": "Cafeteria, vídeo curto e convite direto à degustação na loja."
+        },
+        {
+          "id": "R02",
+          "score": 65,
+          "reason": "O segmento e o formato encaixam. A chamada pede entrega pelo site."
+        },
+        {
+          "id": "R03",
+          "score": 100,
+          "reason": "O guia mostra cafeterias e endereços em vídeo curto; o segmento é compatível apesar do rótulo amplo."
+        },
+        {
+          "id": "R04",
+          "score": 75,
+          "reason": "O menu e o convite presencial encaixam. A peça é uma imagem."
+        },
+        {
+          "id": "R05",
+          "score": 65,
+          "reason": "É um vídeo curto de cafeteria com chamada voltada a pedidos online."
+        },
+        {
+          "id": "R06",
+          "score": 60,
+          "reason": "Mostra uma visita à loja em vídeo curto, em outro segmento."
+        },
+        {
+          "id": "R07",
+          "score": 25,
+          "reason": "O vídeo é curto. O segmento é pet e a conversão acontece online."
+        },
+        {
+          "id": "R08",
+          "score": 60,
+          "reason": "O convite presencial e o formato encaixam, em um contexto pet."
+        }
+      ]
+    },
+    {
+      "id": "cafe-online",
+      "label": "Venda online de café",
+      "briefing": {
+        "segmento": "cafeteria",
+        "objetivo": "pedido online",
+        "formato": "vídeo curto"
+      },
+      "description": "Busque anúncios que levem o público a pedir café pelo site.",
+      "scores": [
+        {
+          "id": "R01",
+          "score": 65,
+          "reason": "A peça é de cafeteria e usa vídeo curto. A conversão é uma visita presencial."
+        },
+        {
+          "id": "R02",
+          "score": 100,
+          "reason": "O vídeo vende grãos de café pelo site, apesar de o metadado indicar visita."
+        },
+        {
+          "id": "R03",
+          "score": 65,
+          "reason": "Mostra cafeterias em vídeo curto, com foco em endereços e visitas."
+        },
+        {
+          "id": "R04",
+          "score": 40,
+          "reason": "A peça é de cafeteria, em imagem e com chamada presencial."
+        },
+        {
+          "id": "R05",
+          "score": 100,
+          "reason": "A peça curta de café direciona explicitamente para o pedido no site."
+        },
+        {
+          "id": "R06",
+          "score": 25,
+          "reason": "O formato é curto; a peça é de pet shop e orienta visita."
+        },
+        {
+          "id": "R07",
+          "score": 60,
+          "reason": "Há compra no site e vídeo curto. O segmento é pet."
+        },
+        {
+          "id": "R08",
+          "score": 25,
+          "reason": "O vídeo é curto, sobre uma feira presencial no segmento pet."
+        }
+      ]
+    },
+    {
+      "id": "pet-local",
+      "label": "Pet shop local",
+      "briefing": {
+        "segmento": "pet shop",
+        "objetivo": "visitas à loja",
+        "formato": "vídeo curto"
+      },
+      "description": "Escolha referências que levem tutores a visitar um pet shop.",
+      "scores": [
+        {
+          "id": "R01",
+          "score": 60,
+          "reason": "Convite presencial em vídeo curto, no segmento de cafeteria."
+        },
+        {
+          "id": "R02",
+          "score": 25,
+          "reason": "Vídeo curto de cafeteria com compra online."
+        },
+        {
+          "id": "R03",
+          "score": 60,
+          "reason": "É um vídeo curto com endereços para visita, mas apresenta cafeterias."
+        },
+        {
+          "id": "R04",
+          "score": 35,
+          "reason": "A legenda incentiva visita presencial. Segmento e formato são diferentes."
+        },
+        {
+          "id": "R05",
+          "score": 25,
+          "reason": "O formato é curto; a peça vende café pelo site."
+        },
+        {
+          "id": "R06",
+          "score": 100,
+          "reason": "Vídeo curto gravado em pet shop, com convite explícito para conhecer a loja."
+        },
+        {
+          "id": "R07",
+          "score": 65,
+          "reason": "Tema pet e vídeo curto compatíveis. O carrinho online indica outro objetivo."
+        },
+        {
+          "id": "R08",
+          "score": 100,
+          "reason": "A feira é sediada em pet shop e o vídeo informa horário e endereço para visita."
+        }
+      ]
+    }
+  ]
+}
