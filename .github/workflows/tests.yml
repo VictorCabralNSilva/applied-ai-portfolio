@@ -23,3 +23,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
+      - if: matrix.python-version == '3.12'
+        run: node --test tests/test_jev_ranking.mjs
