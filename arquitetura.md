@@ -4,6 +4,11 @@ As demos rodam em Python com dados fictícios. A classificação por modelo no J
 
 ## Jev
 
+A [interface web](https://victorcabralnsilva.github.io/applied-ai-portfolio/) compara a correspondência exata dos campos com uma leitura semântica da descrição. A versão pública calcula as regras no navegador e carrega as notas pré-geradas com ChatGPT. O servidor local oferece a mesma interface e, com um modelo configurado, usa o adaptador da API. O navegador recebe IDs, notas e justificativas. Título e fonte vêm do catálogo fictício.
+
+- [Interface e cálculo local](docs/jev-app.mjs)
+- [Servidor local e integração ao vivo](demos/jev_browser.py)
+
 O classificador offline e o adaptador para a API Responses entregam a mesma estrutura, com ID, pontuação e justificativa. O fluxo valida IDs e cobertura do catálogo, recupera título e URL da referência original e aplica o corte em código. Buscas com poucas referências elegíveis ficam marcadas para revisão. A chave de reaproveitamento combina versão da demo, modo de classificação, briefing e catálogo. Um resultado válido fica no SQLite e pode ser recuperado depois de reiniciar o processo. Chamadas simultâneas podem calcular o ranking em paralelo antes de gravar.
 
 - [Implementação do ranking e da persistência](demos/jev.py)

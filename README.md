@@ -4,6 +4,8 @@ Sou engenheiro de IA e cofundador da V2G. Trabalho na interseção entre produto
 
 [![Testes do portfólio](https://github.com/VictorCabralNSilva/applied-ai-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/VictorCabralNSilva/applied-ai-portfolio/actions/workflows/tests.yml)
 
+**[Testar o Jev no navegador](https://victorcabralnsilva.github.io/applied-ai-portfolio/)** · Alterne entre três briefings fictícios e compare a seleção por regras com a classificação de IA.
+
 Para vagas de IA aplicada, comece pelo **Jev**. Para backend e integrações, veja **eventos de pagamento** e **onboarding**. Para IA aplicada a marketing, veja **conciliação de leads e vendas** e **relatório de mídia**.
 
 [Veja as decisões de arquitetura, os casos de falha testados e como reproduzi-los.](arquitetura.md)
@@ -22,7 +24,17 @@ Para vagas de IA aplicada, comece pelo **Jev**. Para backend e integrações, ve
 
 O desafio era encontrar referências úteis para um briefing e conseguir explicar por que cada uma entrou na seleção. No projeto original, propus que a pesquisa passasse a ser conduzida pelo próprio fluxo, com menos intervenção manual. Pedi que o piloto cruzasse as referências com o contexto do anunciante e medisse tempo e custo. A implementação e os ensaios envolveram a equipe e apoio de IA.
 
-A demo recebe um briefing fictício de cafeteria e classifica quatro referências inventadas. Para cada item, mostra a fonte cadastrada, a pontuação de pertinência e a justificativa. A aplicação valida os identificadores retornados pelo classificador, aplica o corte de seleção e pede revisão quando há menos de três resultados. A pontuação serve para comparar pertinência ao briefing.
+Na [demo web](https://victorcabralnsilva.github.io/applied-ai-portfolio/), as regras são executadas no navegador e a classificação do ChatGPT é pré-gerada para os três briefings. Os dois métodos usam a mesma escala. Abra uma referência para conferir o texto e a origem fictícia, ou mova o corte para testar o que entra na seleção. Esse catálogo pequeno ilustra divergências e a nota representa aderência ao briefing.
+
+Para rodar a mesma interface localmente com Python 3.11 ou superior:
+
+```bash
+python -m demos.jev_browser
+```
+
+Abra o endereço que aparece no terminal. Para rodar o modelo ao vivo na interface, configure `OPENAI_API_KEY` no ambiente do servidor e execute `python -m demos.jev_browser --model gpt-4o-mini` ou use outro modelo compatível. O botão **Rodar IA ao vivo** consulta a API com o catálogo fictício. A chave fica no servidor local e chamadas ao provedor podem gerar custo. Resultados válidos são reaproveitados pelo servidor.
+
+A demo original no terminal recebe um briefing fictício de cafeteria e classifica quatro referências inventadas. Para cada item, mostra a fonte cadastrada, a pontuação de pertinência e a justificativa. A aplicação valida os identificadores retornados pelo classificador, aplica o corte de seleção e pede revisão quando há menos de três resultados.
 
 ```bash
 python -m demos.jev --db jev.sqlite
@@ -55,4 +67,5 @@ Python 3.11 ou superior. As demos do portfólio usam a biblioteca padrão.
 
 ```bash
 python -m unittest discover -s tests -v
+node --test tests/test_jev_ranking.mjs
 ```
