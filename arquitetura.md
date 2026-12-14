@@ -1,6 +1,6 @@
 # Decisões técnicas e como verificar
 
-As quatro demos rodam em Python com dados fictícios. A classificação por modelo no Jev é opcional. Os testes usam uma resposta simulada para verificar a integração com a API.
+As demos rodam em Python com dados fictícios. A classificação por modelo no Jev é opcional. Os testes usam uma resposta simulada para verificar a integração com a API.
 
 ## Jev
 
@@ -42,6 +42,10 @@ python -m demos.media_reporting
 python -m demos.request_triage
 python -m unittest discover -s tests -v
 ```
+
+## Eventos de pagamento e conciliação de leads
+
+Os dois fluxos trabalham com eventos que podem chegar repetidos, incompletos ou fora de ordem. A demo de pagamentos verifica autenticidade e mantém um estado consistente. Na conciliação, uma venda só fica atribuída quando há uma cadeia explícita e válida entre clique, lead e venda dentro do anunciante. [Veja os fluxos, o código e os comandos para reproduzir os exemplos.](integracoes.md)
 
 ## Motor de mídia
 

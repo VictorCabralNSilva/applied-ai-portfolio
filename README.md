@@ -2,6 +2,10 @@
 
 Sou engenheiro de IA e cofundador da V2G. Trabalho na interseção entre produto, engenharia e operações. Estes exemplos mostram como transformo problemas operacionais em fluxos que dão para executar, testar e revisar.
 
+[![Testes do portfólio](https://github.com/VictorCabralNSilva/applied-ai-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/VictorCabralNSilva/applied-ai-portfolio/actions/workflows/tests.yml)
+
+Para vagas de IA aplicada, comece pelo **Jev**. Para backend e integrações, veja **eventos de pagamento** e **onboarding**. Para IA aplicada a marketing, veja **conciliação de leads e vendas** e **relatório de mídia**.
+
 [Veja as decisões de arquitetura, os casos de falha testados e como reproduzi-los.](arquitetura.md)
 
 | Projeto | O que você pode conferir | Minha participação no projeto original |
@@ -9,6 +13,8 @@ Sou engenheiro de IA e cofundador da V2G. Trabalho na interseção entre produto
 | [Jev · Pesquisa de referências](#jev--pesquisa-de-referências) | Classificação, fontes preservadas e reaproveitamento de uma busca | Direção do piloto e critérios de avaliação |
 | [Motor de mídia](motor-de-midia.md) | Decisões reproduzíveis em Python e casos de teste | Projeto do time da V2G apresentado como referência |
 | [Onboarding de agências](#onboarding-de-agências) | Cadastro em lote, isolamento e vínculo de uma reserva à ficha | Definição da jornada e validação em QA |
+| [Eventos de pagamento](integracoes.md#eventos-de-pagamento) | Autenticidade, repetição de eventos e proteção contra regressão por ordem de chegada | Demo independente com dados fictícios |
+| [Conciliação de leads e vendas](integracoes.md#conciliação-de-leads-e-vendas) | Identificadores, janela temporal e origem do vínculo por anunciante | Demo independente com dados fictícios |
 | [Relatório de mídia](mais-demos.md#relatório-de-mídia-com-origem-verificável) | Consolidação por período e fonte com indicação de dados ausentes | Demo independente com dados fictícios |
 | [Triagem de solicitações](mais-demos.md#triagem-de-solicitações-com-revisão-humana) | Rascunhos com origem, responsável e prazo, além de uma fila de revisão | Demo independente com dados fictícios |
 
