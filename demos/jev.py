@@ -33,7 +33,7 @@ def offline_scores(brief, records):
     return scores
 
 
-def openai_scores(brief, records, *, model, api_key):
+def openai_scores(brief, records, *, model, api_key, instructions=None):
     fields = {
         "id": {"type": "string", "enum": [record["id"] for record in records]},
         "score": {"type": "integer"},
@@ -42,7 +42,7 @@ def openai_scores(brief, records, *, model, api_key):
     payload = {
         "model": model,
         "store": False,
-        "instructions": (
+        "instructions": instructions or (
             "Classifique cada referência fictícia uma vez. Some 40 pontos para "
             "segmento compatível, 35 para objetivo compatível e 25 para formato "
             "compatível. Justifique em português com base no texto. "
@@ -86,7 +86,7 @@ def rank(brief, records, scorer):
         record_id, score, reason = item["id"], item["score"], item["reason"]
         if record_id not in by_id or record_id in seen:
             raise ValueError("O classificador retornou um identificador inválido ou duplicado.")
-        if type(score) is not int or not 0 <= score <= 100 or not reason.strip():
+        if type(score) is not int or not 0 <= score <= 100 or not isinstance(reason, str) or not reason.strip():
             raise ValueError("O classificador retornou pontuação ou justificativa inválida.")
         seen.add(record_id)
         record = by_id[record_id]
